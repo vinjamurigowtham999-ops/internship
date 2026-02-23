@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="medical-bg">
+
+<div class="result-card">
+
+<h2>Diagnosis Report</h2>
+
+<img src="{{ image_path }}" class="result-img">
+
+<div class="result-status {{ status_class }}">
+{{ prediction }}
+</div>
+
+<div class="confidence-bar">
+<div class="confidence-fill" style="width: {{ confidence }}%;"></div>
+</div>
+
+<p>{{ confidence }}% Confidence</p>
+
+<a href="/upload">
+<button class="btn-main">Scan Another Image</button>
+</a>
+
+</div>
+
+</body>
+</html>

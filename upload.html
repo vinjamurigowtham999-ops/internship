@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>
+function previewImage(event){
+    const reader = new FileReader();
+    reader.onload = function(){
+        document.getElementById('preview').src = reader.result;
+        document.getElementById('preview-box').style.display="block";
+    }
+    reader.readAsDataURL(event.target.files[0]);
+}
+</script>
+</head>
+
+<body class="medical-bg">
+
+<div class="upload-card">
+
+<h2>Upload Fundus Image</h2>
+
+<form action="/predict" method="POST" enctype="multipart/form-data">
+
+<input type="file" name="file" onchange="previewImage(event)" required>
+
+<div id="preview-box" style="display:none;">
+<img id="preview" class="preview-img">
+</div>
+
+<button class="btn-main">Analyze Image</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
